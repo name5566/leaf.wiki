@@ -13,18 +13,18 @@
 
 这里通过一个例子来说明用法。先创建一个 .proto 文件 test.proto：
 
-`package example;
+    package example;
 
-enum FOO { X = 17; };
+    enum FOO { X = 17; };
 
-message Test {
-    required string label = 1;
-    optional int32 type = 2 [default=77];
-    repeated int64 reps = 3;
-    optional group OptionalGroup = 4 {
-        required string RequiredField = 5;
+    message Test {
+        required string label = 1;
+        optional int32 type = 2 [default=77];
+        repeated int64 reps = 3;
+        optional group OptionalGroup = 4 {
+            required string RequiredField = 5;
+        }
     }
-}`
 
 编译此 .proto 文件：
 
@@ -33,6 +33,7 @@ message Test {
 这里通过 go_out 来使用 goprotobuf 提供的 Protobuf 编译器插件 protoc-gen-go。这时候我们会生成一个名为 test.pb.go 的源文件。
 
 在使用之前，我们先了解一下每个 Protobuf 消息在 Golang 中有哪一些可用的接口：
+
 1. 每一个 Protobuf 消息对应一个 Golang 结构体
 2. 消息中域名字为 camel_case 在对应的 Golang 结构体中为 CamelCase
 3. 消息对应的 Golang 结构体中不存在 setter 方法，只需要直接对结构体赋值即可，赋值时可能使用到一些辅助函数，例如：    
@@ -45,44 +46,44 @@ message Test {
 
 现在我们编写一个小程序：
 
-`package main
+    package main
 
-import (
-    "log"
-    // 辅助库
-    "github.com/golang/protobuf/proto"
-    // test.pb.go 的路径
-    "example"
-)
+    import (
+        "log"
+        // 辅助库
+        "github.com/golang/protobuf/proto"
+        // test.pb.go 的路径
+        "example"
+    )
+    
+    func main() {
+        // 创建一个消息 Test
+        test := &example.Test{
+            // 使用辅助函数设置域的值
+            Label: proto.String("hello"),
+            Type:  proto.Int32(17),
+            Optionalgroup: &example.Test_OptionalGroup{
+                RequiredField: proto.String("good bye"),
+            },
+        }
+    
+        // 进行编码
+        data, err := proto.Marshal(test)
+        if err != nil {
+            log.Fatal("marshaling error: ", err)
+        }
 
-func main() {
-    // 创建一个消息 Test
-    test := &example.Test{
-        // 使用辅助函数设置域的值
-        Label: proto.String("hello"),
-        Type:  proto.Int32(17),
-        Optionalgroup: &example.Test_OptionalGroup{
-            RequiredField: proto.String("good bye"),
-        },
+        // 进行解码
+        newTest := &example.Test{}
+        err = proto.Unmarshal(data, newTest)
+        if err != nil {
+            log.Fatal("unmarshaling error: ", err)
+        }
+    
+        // 测试结果
+        if test.GetLabel() != newTest.GetLabel() {
+            log.Fatalf("data mismatch %q != %q", test.GetLabel(), newTest.GetLabel())
+        }
     }
-
-    // 进行编码
-    data, err := proto.Marshal(test)
-    if err != nil {
-        log.Fatal("marshaling error: ", err)
-    }
-
-    // 进行解码
-    newTest := &example.Test{}
-    err = proto.Unmarshal(data, newTest)
-    if err != nil {
-        log.Fatal("unmarshaling error: ", err)
-    }
-
-    // 测试结果
-    if test.GetLabel() != newTest.GetLabel() {
-        log.Fatalf("data mismatch %q != %q", test.GetLabel(), newTest.GetLabel())
-    }
-}`
 
 关于 goprotobuf 更为详尽的使用文档见：[https://godoc.org/code.google.com/p/goprotobuf/proto](https://godoc.org/code.google.com/p/goprotobuf/proto)
