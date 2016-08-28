@@ -50,7 +50,7 @@ func rpcCloseAgent(args []interface{}) {
 }
 ```
 
-广播的处理：
+由此可见 agents 中保存了当前所有连接，广播的处理：
 
 ```
 for a := range agents {
