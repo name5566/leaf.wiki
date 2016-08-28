@@ -22,3 +22,18 @@ func init() {
 
 }
 ```
+
+我们在 msg.go 相同目录下创建一个 test.proto 文件，内容如下：
+
+```
+package msg;
+
+message Hello {
+	required string name = 1;
+}
+```
+
+这里定义了一个 Hello 消息。编译 test.proto 文件（对此不了解？请先阅读《[在 Golang 中使用 Protobuf](https://github.com/name5566/leaf/wiki/%E5%9C%A8-Golang-%E4%B8%AD%E4%BD%BF%E7%94%A8-Protobuf)》一文）得到 test.pb.go 文件：
+
+```
+```
