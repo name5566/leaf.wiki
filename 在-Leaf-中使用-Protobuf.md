@@ -160,6 +160,6 @@ func (p *Processor) Range(f func(id uint16, t reflect.Type))
 
 通过此方法，我们可以遍历所有 Protobuf 消息，然后（比如说按上述方式）导出消息 ID 给客户端使用。
 
-### 为什么客户端解析出来的 len 和 id 很大？
+### 为什么客户端解析出来的 id 很大？
 
-一般来说，len 和 id 很大是因为字节序问题。Leafserver 默认使用大端序，这个设定可以配置，具体修改 Leafserver 中 conf/conf.go 中 LittleEndian 配置，true 表示使用小端序，false 表示使用大端序。
+一般来说，id 很大是因为字节序问题。Leafserver 默认使用大端序，这个设定可以配置，具体修改 Leafserver 中 conf/conf.go 中 LittleEndian 配置，true 表示使用小端序，false 表示使用大端序。
