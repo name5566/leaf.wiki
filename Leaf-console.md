@@ -47,7 +47,7 @@ Leaf# echo a b c
 [a b c]
 ```
 
-## Leaf 默认命令简述
+## Leaf 内置命令简述
 
 ```
 Leaf# cpuprof help
@@ -73,4 +73,6 @@ Usage: prof goroutine|heap|thread|block
   block     - stack traces that led to blocking on synchronization primitives
 ```
 
-我们通过敲入 `prof help` 获得上述帮助信息。
+我们通过敲入 `prof help` 获得上述帮助信息。prof 用于获取运行时的 profiling 数据。在进行内存调优时，我们可能会使用到 `prof heap`。
+
+无论是 cpuprof 命令还是 prof 命令，输出文件的路径是可以配置的，我们只需要编辑 Leafserver 的 bin/conf/server.json 文件，增加 ProfilePath 配置项即可。
