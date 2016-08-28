@@ -4,6 +4,10 @@
 
 * [了解 Golang 的 workspace](https://github.com/name5566/leaf/wiki/Golang-workspace)
 
+## Leaf 使用
+
+* [使用 console 和 Leaf 交互](https://github.com/name5566/leaf/wiki/Leaf-console)
+
 ## Websocket 相关内容
 
 * [一个关于 Websocket 通讯的讨论](https://github.com/name5566/leaf/issues/19)
