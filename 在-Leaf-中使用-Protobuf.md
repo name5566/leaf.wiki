@@ -4,7 +4,7 @@
 
 在开始本范例之前，请确保已经获取了 [Leaf](https://github.com/name5566/leaf) 和 [Leafserver](https://github.com/name5566/leafserver) 并且正确配置（否则请阅读 [TUTORIAL](https://github.com/name5566/leaf/blob/master/TUTORIAL_ZH.md) 中相关内容）。
 
-### 使用默认的 Protobuf Processor
+### 编写服务器端
 
 编辑 Leafserver 中的文件 [msg/msg.go](https://github.com/name5566/leafserver/blob/master/src/server/msg/msg.go)：
 
@@ -103,3 +103,63 @@ func handleHello(args []interface{}) {
 ```
 
 到这里，一个简单的范例就完成了。
+
+### 客户端如何对接服务器
+
+在 Leaf 中，[默认的 Protobuf Processor](https://github.com/name5566/leaf/blob/master/network/protobuf/protobuf.go) 将一个完整的 Protobuf 消息定义为如下格式：
+
+```
+-------------------------
+| id | protobuf message |
+-------------------------
+```
+
+其中 id 为 2 个字节。如果你选择使用 TCP 协议时，在网络中传输的消息格式如下：
+
+```
+-------------------------------
+| len | id | protobuf message |
+-------------------------------
+```
+
+客户端需要按此格式进行编码。
+
+## 常见问题
+
+### Protobuf id 的生成规则是什么？
+
+首先，Protobuf id 是 Leaf 的 Protobuf Processor 自动生成的。生成规则是从 0 开始，第一个注册的消息 ID 为 0，第二个注册的消息 ID 为 1，以此类推。例如：
+
+```
+func init() {
+	Processor.Register(&MsgA{}) // 消息 ID 为 0
+	Processor.Register(&MsgB{}) // 消息 ID 为 1
+	Processor.Register(&MsgC{}) // 消息 ID 为 2
+}
+```
+
+### 客户端如何正确处理消息 ID？
+
+由于消息 ID 是服务器生成的，因此建议服务器导出消息 ID 给客户端使用。这里提供一个简单的思路，假定客户端使用 Lua，这时候服务器可以导出消息 ID 为一个 Lua 源文件，此源文件中包含一个 table，可能内容如下：
+
+```
+msg = {
+    [0] = "msg.MsgA",
+    [1] = "msg.MsgB",
+    [2] = "msg.MsgC",
+}
+```
+
+Lua 客户端加载此 Lua 源文件，得到 msg table，然后就可以从消息 ID（网络中过来的消息）获取到消息了。当然，各位同学需要按照自己的实际情况来做实际的处理。
+
+为了导出消息 ID 给客户端，Leaf 的 Protobuf Processor 提供了方法：
+
+```
+func (p *Processor) Range(f func(id uint16, t reflect.Type))
+```
+
+通过此方法，我们可以遍历所有 Protobuf 消息，然后（比如说按上述方式）导出消息 ID 给客户端使用。
+
+### 为什么客户端解析出来的 len 和 id 很大？
+
+一般来说，len 和 id 很大是因为字节序问题。Leafserver 默认使用大端序，这个设定可以配置，具体修改 Leafserver 中 conf/conf.go 中 LittleEndian 配置，true 表示使用小端序，false 表示使用大端序。
