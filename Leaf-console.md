@@ -59,7 +59,7 @@ Usage: cpuprof start|stop
   stop  - stops the current CPU profile
 ```
 
-我们通过敲入 `cpuprof help` 获得上述帮助信息。cpuprof 用于开启（`cpuprof start`）和关闭（`cpuprof stop`）CPU profiling（至于 profiling 的内容就不是本文应该介绍的了）。
+我们通过敲入 `cpuprof help` 获得上述帮助信息。cpuprof 用于开启（`cpuprof start`）和关闭（`cpuprof stop`）CPU profiling（至于 profiling 的内容就不是本文应该介绍的了，建议阅读：[https://blog.golang.org/profiling-go-programs](https://blog.golang.org/profiling-go-programs)）。
 
 ```
 Leaf# prof help
