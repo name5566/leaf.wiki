@@ -7,6 +7,7 @@
 ## Leaf 使用
 
 * [使用 console 和 Leaf 交互](https://github.com/name5566/leaf/wiki/Leaf-console)
+* [Leaf 中消息广播](https://github.com/name5566/leaf/wiki/Leaf-%E4%B8%AD%E5%A6%82%E4%BD%95%E5%81%9A%E6%B6%88%E6%81%AF%E5%B9%BF%E6%92%AD)
 
 ## Websocket 相关内容
 
