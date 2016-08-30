@@ -21,12 +21,42 @@ Leaf专注于游戏服务器，因此与一些Web服务器开发的设计和考�
 `DB`模块提供里`Mongo`支持，也可以在这里聚合其他`DB`模块。
 
 ###Gate
-`Gate` 模块为Leaf提供接入功能。这个模块的功能很重要，是服务器的入口。它能同时监听`TcpSocket`和`WebSocket`。起主要流程是在接入连接的时候创建一个`Agent`，并将这个`Agent`通知给`AgentRpc`。
+`Gate` 模块为Leaf提供接入功能。这个模块的功能很重要，是服务器的入口。它能同时监听`TcpSocket`和`WebSocket`。主要流程是在接入连接的时候创建一个`Agent`，并将这个`Agent`通知给`AgentRpc`。其核心其实是一个`TcpServer`和`WebScoketServer`，他的协议函数能够将`socket`字节流分包，封装为`Msg`传递给`Agent`。其工作流可以查看`Server`模块。
+
+###Go
+`Go`模块是对`golang`中`go`提供一些额外功能。`Go`提供回调功能，`LinearContext`提供顺序调用功能。
+
+###Log
+`Log`主要提供日志分级功能。
+
+###Module
+`Module` 为Leaf提供模块化支持。`Skeleton`是`Leaf`的整体骨架，它聚合了`Leaf`中其他一些异步调用模块的功能，使得各模块之间能够协同工作。
+
+###Network
+`Network`是Leaf的网络部分，这部分比较大，而且包含一个`json`和`protobuf`解包模块。
+
+###Recordfile
+`Recordfile` 提供序列化和反序列化为文本的功能。
+
+###Timer
+`Timer`主要是提供一个`Cron`功能的定时器服务，其中`Timer`是`time.AfterFunc`的封装，是为了方便聚合到`Skeleton`中。
 
 ##Leaf 服务器的其他设施
-...
+
+主要是`util`提供的一些功能
+###deepcopy
+经行深拷贝，建立数据快照，并同步到数据库中。
+
+###map
+对原始map封装，提供协程安全的访问。
+
+###rand
+对原始`rand`的封装，提供一些高级的随机函数。
+
+###semaphore
+用chan实现的信号量。
 
 ##Leaf 服务器开发的流程
-...
+参见[LeafServer](https://github.com/name5566/leafserver)
 
 
