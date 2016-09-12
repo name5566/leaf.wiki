@@ -21,3 +21,13 @@
 
 * [在 Golang 中使用 Protobuf](https://github.com/name5566/leaf/wiki/%E5%9C%A8-Golang-%E4%B8%AD%E4%BD%BF%E7%94%A8-Protobuf)
 * [在 Leaf 中使用 Protobuf](https://github.com/name5566/leaf/wiki/%E5%9C%A8-Leaf-%E4%B8%AD%E4%BD%BF%E7%94%A8-Protobuf)
+
+## Leaf 相关项目
+
+使用 Leaf 已知的上线项目：
+
+* 2014 年，某手游（棋牌）项目上线
+* 2016 年，某 H5 手游项目上线
+* 2016 年，某卡牌手游项目上线
+
+正在研发项目 N 个，已知情况 N >= 3
