@@ -12,6 +12,7 @@
 ## 理解 Leaf
 
 * [Leaf 代码阅读](https://github.com/name5566/leaf/wiki/Leaf-%E4%BB%A3%E7%A0%81%E9%98%85%E8%AF%BB)
+* [网络层的优雅关闭和强制关闭](https://github.com/name5566/leaf/issues/13)
 
 ## Websocket 相关内容
 
