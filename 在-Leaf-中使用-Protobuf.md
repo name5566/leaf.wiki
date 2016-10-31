@@ -121,6 +121,7 @@ func handleHello(args []interface{}) {
 | len | id | protobuf message |
 -------------------------------
 ```
+其中len默认为两个字节，len和id默认使用网络字节序
 
 客户端需要按此格式进行编码。
 
