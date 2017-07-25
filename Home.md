@@ -22,3 +22,7 @@
 
 * [在 Golang 中使用 Protobuf](https://github.com/name5566/leaf/wiki/%E5%9C%A8-Golang-%E4%B8%AD%E4%BD%BF%E7%94%A8-Protobuf)
 * [在 Leaf 中使用 Protobuf](https://github.com/name5566/leaf/wiki/%E5%9C%A8-Leaf-%E4%B8%AD%E4%BD%BF%E7%94%A8-Protobuf)
+
+## 其他常见问题
+
+* [Leaf 和 HTTP](https://github.com/name5566/leaf/issues/39)
