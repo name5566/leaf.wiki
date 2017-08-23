@@ -121,9 +121,9 @@ func handleHello(args []interface{}) {
 | len | id | protobuf message |
 -------------------------------
 ```
-其中len默认为两个字节，len和id默认使用网络字节序
+其中 len 默认为两个字节，len 和 id 默认使用网络字节序。
 
-客户端需要按此格式进行编码。
+客户端需要按此格式进行编码。对于 WebSocket 协议，客户端无需考虑 len。
 
 ## 常见问题
 
