@@ -1,5 +1,10 @@
 这里是一个文档的目录。欢迎大家修改本 Wiki。
 
+关于分支的介绍：
+
+* master 分支稳定可靠
+* experiment 分支带有一些实验性的新功能
+
 ## 基础内容
 
 * [了解 Golang 的 workspace](https://github.com/name5566/leaf/wiki/Golang-workspace)
