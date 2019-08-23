@@ -4,7 +4,7 @@
 
 ## Leaf console 使用
 
-首先，我们需要配置 Leaf 的 console 的端口号（但不能配置 IP，出于安全考虑，只能通过本地访问 console）。编辑 Leafserver 的 bin/conf/server.json 文件，增加 ConsolePort 配置项，这里我增加 `"ConsolePort": 3333`（使用端口 3333 通讯）。现在在 game/internel 下建立一个 command.go 文件，敲入以下代码：
+首先，我们需要配置 Leaf 的 console 的端口号（但不能配置 IP，出于安全考虑，只能通过本地访问 console）。编辑 Leafserver 的 bin/conf/server.json 文件，增加 ConsolePort 配置项，这里我增加 `"ConsolePort": 3333`（使用端口 3333 通讯）。现在在 game/internal 下建立一个 command.go 文件，敲入以下代码：
 
 ```
 package internal
